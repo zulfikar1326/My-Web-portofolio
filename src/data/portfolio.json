@@ -12,11 +12,31 @@
     "copyright": "© 2026 Zulfikar Juniarto — dibuat dengan teliti."
   },
   "nav": [
-    { "num": "01", "label": "Beranda", "href": "#beranda" },
-    { "num": "02", "label": "Keahlian", "href": "#keahlian" },
-    { "num": "03", "label": "Pengalaman", "href": "#pengalaman" },
-    { "num": "04", "label": "Sertifikasi", "href": "#sertifikasi" },
-    { "num": "05", "label": "Pendidikan", "href": "#pendidikan" }
+    {
+      "num": "01",
+      "label": "Beranda",
+      "href": "#beranda"
+    },
+    {
+      "num": "02",
+      "label": "Keahlian",
+      "href": "#keahlian"
+    },
+    {
+      "num": "03",
+      "label": "Pengalaman",
+      "href": "#pengalaman"
+    },
+    {
+      "num": "04",
+      "label": "Sertifikasi",
+      "href": "#sertifikasi"
+    },
+    {
+      "num": "05",
+      "label": "Pendidikan",
+      "href": "#pendidikan"
+    }
   ],
   "contact": {
     "email": "zjuniarto@gmail.com",
@@ -27,8 +47,14 @@
   "hero": {
     "headline": "IT yang tidak menghambat kerja.",
     "lead": "Fresh graduate S1 Teknik Informatika dengan pengalaman langsung merawat 80+ unit PC laboratorium, membangun jaringan LAN/UTP, dan mengonfigurasi router MikroTik. Siap menangani support harian, helpdesk, hingga administrasi IT.",
-    "primaryCta": { "label": "Ajak kerja sama", "href": "#kontak" },
-    "secondaryCta": { "label": "Lihat pengalaman", "href": "#pengalaman" },
+    "primaryCta": {
+      "label": "Ajak kerja sama",
+      "href": "#kontak"
+    },
+    "secondaryCta": {
+      "label": "Lihat pengalaman",
+      "href": "#pengalaman"
+    },
     "metrics": [
       {
         "label": "UNIT PC LABORATORIUM",
@@ -96,10 +122,15 @@
     "items": [
       {
         "period": "2026 — SEKARANG",
-        "role": "Admin Operasional & Rekapitulasi Data",
+        "role": "Operasional",
         "organization": "Gudang 99 Olshop · Tangerang",
         "description": "Mengelola pendataan dan alur barang harian (inbound–outbound) hingga 500+ unit per hari dengan alat rekapitulasi digital. Menyusun laporan stock opname, verifikasi SKU, packing sesuai SOP, dan pengelolaan paket return.",
-        "tags": ["Rekap digital", "Stock opname", "Verifikasi SKU", "SOP packing"],
+        "tags": [
+          "Rekap digital",
+          "Stock opname",
+          "Verifikasi SKU",
+          "SOP packing"
+        ],
         "metricValue": "500+",
         "metricUnit": "unit per hari"
       },
@@ -108,7 +139,12 @@
         "role": "Asisten IT Support & Pengelola Inventaris Lab",
         "organization": "SMK Ma'arif 1 Metro · Lampung",
         "description": "Merawat kelayakan 80+ unit komputer laboratorium IT, Perbankan, dan DKV. Troubleshooting hardware/software, instalasi LAN/UTP, konfigurasi MikroTik (bandwidth, IP, firewall), serta audit fisik dan pencatatan serial number aset.",
-        "tags": ["Hardware", "LAN / UTP", "MikroTik", "Audit aset"],
+        "tags": [
+          "Hardware",
+          "LAN / UTP",
+          "MikroTik",
+          "Audit aset"
+        ],
         "metricValue": "80+",
         "metricUnit": "unit PC terjaga"
       }
@@ -189,7 +225,14 @@
       "year": "2026",
       "title": "Analisis sentimen ulasan aplikasi berbasis SVM.",
       "description": "Mengumpulkan ulasan lewat web scraping, melatih model klasifikasi SVM, lalu mengaudit pengalaman pengguna dengan System Usability Scale.",
-      "stack": ["Python", "SVM", "Pandas", "Web Scraping", "SUS", "Scikit-learn"]
+      "stack": [
+        "Python",
+        "SVM",
+        "Pandas",
+        "Web Scraping",
+        "SUS",
+        "Scikit-learn"
+      ]
     }
   },
   "contactSection": {
