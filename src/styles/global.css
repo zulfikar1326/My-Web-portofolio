@@ -101,6 +101,80 @@ body {
   transform: scale(0.97);
 }
 
+/* Icon micro-motion on hover */
+.icon-hover-shift {
+  transition: transform 200ms var(--ease-editorial);
+}
+
+.btn-press:hover .icon-hover-shift,
+.group:hover .icon-hover-shift {
+  transform: translate(2px, -2px);
+}
+
+/* Interactive editorial cards */
+.card-interactive {
+  transition:
+    transform 220ms var(--ease-editorial),
+    background-color 220ms var(--ease-editorial),
+    border-color 220ms var(--ease-editorial),
+    box-shadow 220ms var(--ease-editorial);
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+/* Hero Entrance Choreography */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter-1 {
+  animation: hero-fade-up 650ms var(--ease-editorial) 60ms both;
+}
+
+.hero-enter-2 {
+  animation: hero-fade-up 700ms var(--ease-editorial) 160ms both;
+}
+
+.hero-enter-3 {
+  animation: hero-fade-up 750ms var(--ease-editorial) 260ms both;
+}
+
+.hero-enter-4 {
+  animation: hero-fade-up 800ms var(--ease-editorial) 380ms both;
+}
+
+/* Scroll-triggered reveal motion */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 650ms var(--ease-editorial),
+    transform 650ms var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delay utility classes */
+.stagger-1 { transition-delay: 50ms; }
+.stagger-2 { transition-delay: 100ms; }
+.stagger-3 { transition-delay: 150ms; }
+.stagger-4 { transition-delay: 200ms; }
+.stagger-5 { transition-delay: 250ms; }
+.stagger-6 { transition-delay: 300ms; }
+
 /* Subtle availability indicator */
 .status-pulse {
   animation: subtle-pulse 2.6s ease-in-out infinite;
@@ -150,6 +224,29 @@ body {
 
   .btn-press:active {
     transform: none;
+  }
+
+  .icon-hover-shift {
+    transform: none !important;
+  }
+
+  .card-interactive:hover {
+    transform: none !important;
+  }
+
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-enter-4 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .nav-link-line::after {

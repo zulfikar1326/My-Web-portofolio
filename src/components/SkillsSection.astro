@@ -20,7 +20,7 @@ const { num, kicker, heading, support, items } = Astro.props;
 <section id="keahlian" class="bg-[#F5F5F2] border-t border-[#E3E3DD] scroll-mt-20">
   <div class="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-24 py-12 md:py-16 xl:py-[88px] flex flex-col gap-7 md:gap-9 xl:gap-10">
     <!-- Section Head -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-12">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-12 reveal-on-scroll">
       <div class="flex flex-col gap-2.5 flex-1">
         <div class="flex items-center gap-2 font-mono text-[12px]">
           <span class="text-[#C8380F] tabular-nums">{num}</span>
@@ -37,8 +37,8 @@ const { num, kicker, heading, support, items } = Astro.props;
 
     <!-- 2-Column Editorial Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 xl:gap-y-8">
-      {items.map((skill) => (
-        <article class="border-t border-[#E3E3DD] pt-6 pb-2 md:py-7 flex flex-col gap-3.5 md:gap-4">
+      {items.map((skill, index) => (
+        <article class={`border-t border-[#E3E3DD] pt-6 pb-4 md:py-6 px-4 -mx-4 rounded-[8px] flex flex-col gap-3.5 md:gap-4 card-interactive hover:bg-[#FFFFFF]/70 hover:border-[#C8380F]/40 reveal-on-scroll stagger-${(index % 4) + 1}`}>
           <div class="flex items-center gap-2.5">
             <span class="font-mono text-[12px] text-[#C8380F] tabular-nums">{skill.num}</span>
             <h3 class="text-[17px] md:text-[18px] font-semibold tracking-[-0.3px] text-[#0E0F12]">

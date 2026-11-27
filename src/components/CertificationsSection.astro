@@ -22,7 +22,7 @@ const { num, kicker, heading, support, note, items } = Astro.props;
 <section id="sertifikasi" class="dark-band bg-[#0E0F12] text-[#F4F4F2] scroll-mt-20">
   <div class="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-24 py-12 md:py-16 xl:py-[88px] flex flex-col gap-7 md:gap-9 xl:gap-10">
     <!-- Section Head -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-12">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-12 reveal-on-scroll">
       <div class="flex flex-col gap-2.5 flex-1">
         <div class="flex items-center gap-2 font-mono text-[12px]">
           <span class="text-[#EC5E38] tabular-nums">{num}</span>
@@ -47,8 +47,8 @@ const { num, kicker, heading, support, note, items } = Astro.props;
       </div>
 
       <!-- Rows (Responsive stacked on mobile/tablet, 4-col editorial table on lg+) -->
-      {items.map((cert) => (
-        <article class="border-b border-[#2A2C32] py-4.5 md:py-5 lg:py-[22px] transition-colors hover:bg-[#14161B] lg:px-2 lg:-mx-2 rounded-[4px]">
+      {items.map((cert, index) => (
+        <article class={`border-b border-[#2A2C32] py-4.5 md:py-5 lg:py-[22px] transition-colors hover:bg-[#16181F] lg:px-3 lg:-mx-3 rounded-[6px] reveal-on-scroll stagger-${(index % 4) + 1}`}>
           <!-- Mobile/Tablet Layout -->
           <div class="flex flex-col gap-1.5 lg:hidden">
             <div class="flex items-center justify-between gap-4 font-mono">

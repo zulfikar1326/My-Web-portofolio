@@ -32,7 +32,7 @@ const {
 <section id="beranda" class="bg-[#F5F5F2]">
   <div class="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-24 pt-10 pb-12 md:pt-14 md:pb-16 xl:pt-[72px] xl:pb-[80px] flex flex-col gap-6 md:gap-8 xl:gap-10">
     <!-- Top Meta -->
-    <div class="flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
+    <div class="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 hero-enter-1">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-[#0E9C5C] status-pulse shrink-0" aria-hidden="true"></span>
         <span class="hidden sm:inline font-mono text-[11px] xl:text-[12px] tracking-[0.8px] text-[#4E5159]">
@@ -48,12 +48,12 @@ const {
     </div>
 
     <!-- Headline -->
-    <h1 class="text-[clamp(2.5rem,5.8vw,5.25rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-[#0E0F12] max-w-[18ch]">
+    <h1 class="text-[clamp(2.5rem,5.8vw,5.25rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-[#0E0F12] max-w-[18ch] hero-enter-2">
       {headline}
     </h1>
 
     <!-- Lead + Actions Row -->
-    <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 xl:gap-12">
+    <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 xl:gap-12 hero-enter-3">
       <p class="text-[15px] md:text-[16px] xl:text-[17px] leading-[1.6] xl:leading-[28px] text-[#4E5159] max-w-[680px]">
         {lead}
       </p>
@@ -61,10 +61,10 @@ const {
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
         <a
           href={primaryCta.href}
-          class="h-[48px] px-[22px] rounded-[6px] bg-[#0E0F12] text-[#F4F4F2] hover:bg-[#24262D] text-[14px] font-semibold inline-flex items-center justify-center gap-2 btn-press whitespace-nowrap"
+          class="h-[48px] px-[22px] rounded-[6px] bg-[#0E0F12] text-[#F4F4F2] hover:bg-[#24262D] text-[14px] font-semibold inline-flex items-center justify-center gap-2 btn-press whitespace-nowrap group"
         >
           <span>{primaryCta.label}</span>
-          <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" class="w-4 h-4 shrink-0 icon-hover-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="7" y1="17" x2="17" y2="7" />
             <polyline points="7 7 17 7 17 17" />
           </svg>
@@ -72,10 +72,10 @@ const {
 
         <a
           href={secondaryCta.href}
-          class="h-[48px] px-[22px] rounded-[6px] bg-[#FFFFFF] border-[1.5px] border-[#E3E3DD] text-[#0E0F12] hover:border-[#0E0F12] text-[14px] font-semibold inline-flex items-center justify-center gap-2 btn-press whitespace-nowrap"
+          class="h-[48px] px-[22px] rounded-[6px] bg-[#FFFFFF] border-[1.5px] border-[#E3E3DD] text-[#0E0F12] hover:border-[#0E0F12] text-[14px] font-semibold inline-flex items-center justify-center gap-2 btn-press whitespace-nowrap group"
         >
           <span>{secondaryCta.label}</span>
-          <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" class="w-4 h-4 shrink-0 icon-hover-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="5" x2="12" y2="19" />
             <polyline points="19 12 12 19 5 12" />
           </svg>
@@ -84,14 +84,17 @@ const {
     </div>
 
     <!-- Metrics Strip (2x2 on mobile/tablet, 4-col on desktop) -->
-    <div class="pt-5 md:pt-7 border-t border-[#E3E3DD] grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2 md:gap-6">
+    <div class="pt-5 md:pt-7 border-t border-[#E3E3DD] grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2 md:gap-6 hero-enter-4">
       {metrics.map((m) => (
-        <div class="py-3 md:py-5 pr-3 flex flex-col gap-1.5">
+        <div class="py-3 md:py-5 pr-3 flex flex-col gap-1.5 group card-interactive">
           <div class="font-mono text-[11px] xl:text-[12px] tracking-[0.8px] text-[#555860]">
             <span class="hidden sm:inline">{m.label}</span>
             <span class="sm:hidden">{m.labelShort}</span>
           </div>
-          <div class="text-[30px] md:text-[36px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0E0F12] tabular-nums">
+          <div
+            class="text-[30px] md:text-[36px] leading-[1.1] font-semibold tracking-[-1.2px] text-[#0E0F12] tabular-nums"
+            data-counter={m.value}
+          >
             {m.value}
           </div>
           <div class="font-mono text-[11px] xl:text-[12px] text-[#4E5159]">

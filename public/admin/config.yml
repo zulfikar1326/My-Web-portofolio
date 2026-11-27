@@ -1,7 +1,6 @@
 backend:
   name: github
-  # Ganti dengan username/nama-repo GitHub Anda sebelum mengaktifkan CMS online
-  repo: USERNAME/zulfikar-portfolio
+  repo: zulfikar1326/My-Web-portofolio
   branch: main
 
 # Untuk testing CMS secara lokal tanpa login GitHub, jalankan: npx decap-server
