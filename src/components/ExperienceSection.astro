@@ -20,7 +20,10 @@ interface Props {
 const { num, kicker, heading, support, items } = Astro.props;
 ---
 
-<section id="pengalaman" class="bg-[#FFFFFF] border-t border-[#E3E3DD] scroll-mt-20">
+<section
+  id="pengalaman"
+  class="bg-[#FFFFFF] border-t border-[#E3E3DD] scroll-mt-20"
+>
   <div class="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-24 py-12 md:py-16 xl:py-[88px] flex flex-col gap-7 md:gap-9 xl:gap-10">
     <!-- Section Head -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-12 reveal-on-scroll">
@@ -41,7 +44,9 @@ const { num, kicker, heading, support, items } = Astro.props;
     <!-- Experience List -->
     <div class="flex flex-col">
       {items.map((exp, index) => (
-        <article class={`border-t border-[#E3E3DD] py-7 md:py-8 xl:py-9 px-4 -mx-4 rounded-[10px] grid grid-cols-1 lg:grid-cols-[180px_1fr_160px] gap-4 lg:gap-12 items-start card-interactive hover:bg-[#F9F9F7] hover:border-l-[3px] hover:border-[#C8380F] hover:pl-5 reveal-on-scroll stagger-${index + 1} group transition-all duration-200`}>
+        <article
+          class={`border-[#E3E3DD] py-7  md:py-8 xl:py-9 px-4 -mx-4 rounded-[10px] grid grid-cols-1 lg:grid-cols-[180px_1fr_160px] gap-4 lg:gap-12 items-start card-interactive spotlight-card hover:bg-[#F9F9F7] hover:border-l-[3px]  hover:border-[#C8380F] hover:reveal-on-scroll stagger-${index + 1} group transition-all duration-200`}
+        >
           <!-- Period + Mobile Metric -->
           <div class="flex items-baseline justify-between gap-4">
             <span class="font-mono text-[12px] tracking-[0.6px] text-[#555860] whitespace-nowrap">
@@ -78,7 +83,7 @@ const { num, kicker, heading, support, items } = Astro.props;
           </div>
 
           <!-- Desktop Metric Col -->
-          <div class="hidden lg:flex flex-col items-end gap-1 group-hover:scale-105 transition-transform duration-300 origin-right">
+          <div class="hidden lg:flex flex-col items-end gap-1 group-hover:scale-105 transition-transform duration-1000 origin-right">
             <div class="text-[40px] leading-none font-semibold tracking-[-1.4px] text-[#0E0F12] tabular-nums group-hover:text-[#C8380F] transition-colors">
               {exp.metricValue}
             </div>

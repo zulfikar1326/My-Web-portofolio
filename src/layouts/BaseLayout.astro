@@ -27,7 +27,14 @@ const { title, description } = Astro.props;
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F5F5F2] text-[#0E0F12] antialiased">
+  <body class="bg-[#F5F5F2] text-[#0E0F12] antialiased selection:bg-[#C8380F] selection:text-white">
+    <!-- Editorial Scroll Reading Progress Hairline -->
+    <div
+      id="scroll-progress-bar"
+      class="fixed top-0 left-0 right-0 h-[2.5px] bg-[#C8380F] z-50 origin-left scale-x-0 will-change-transform pointer-events-none transition-colors duration-200"
+      aria-hidden="true"
+    ></div>
+
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0E0F12] focus:text-[#F4F4F2] focus:rounded-md focus:text-sm focus:font-semibold"
@@ -35,5 +42,10 @@ const { title, description } = Astro.props;
       Lewati ke konten utama
     </a>
     <slot />
+
+    <!-- Minimal Floating Back to Top Pill -->
+   
+      
+    </button>
   </body>
 </html>

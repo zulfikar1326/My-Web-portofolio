@@ -37,7 +37,8 @@ const { monogram, brandName, nav, phone, cvPath, cvLabel } = Astro.props;
       {nav.map((item, idx) => (
         <a
           href={item.href}
-          class="nav-link-line flex items-center gap-1.5 py-1 text-[14px] whitespace-nowrap transition-colors"
+          data-nav-href={item.href}
+          class={`nav-link-line flex items-center gap-1.5 py-1 text-[14px] whitespace-nowrap transition-colors ${idx === 0 ? 'is-active' : ''}`}
         >
           <span class={`font-mono text-[12px] tabular-nums ${idx === 0 ? 'text-[#C8380F]' : 'text-[#555860]'}`}>
             {item.num}

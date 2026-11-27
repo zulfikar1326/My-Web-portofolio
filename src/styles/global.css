@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -82,10 +83,75 @@ body {
   transition: transform 180ms var(--ease-editorial);
 }
 
+/* 1. Hairline Top Scroll Progress Indicator */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--accent-light, #C8380F);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  will-change: transform;
+  z-index: 100;
+  pointer-events: none;
+  transition: background-color 200ms ease;
+}
+
+/* 2. Subtle Micro-Parallax Layer */
+.parallax-layer {
+  will-change: transform;
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  transition: transform 80ms linear;
+}
+
 .nav-link-line:hover::after,
-.nav-link-line:focus-visible::after {
+.nav-link-line:focus-visible::after,
+.nav-link-line.is-active::after,
+.nav-link-line.nav-link-active::after {
   transform: scaleX(1);
   transform-origin: left center;
+}
+
+.nav-link-line.is-active span:last-child,
+.nav-link-line.nav-link-active span:last-child {
+  color: var(--accent-light) !important;
+  font-weight: 600;
+}
+
+/* Card Spotlight Sheen (Mouse Tracking) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+    rgba(200, 56, 15, 0.07),
+    transparent 70%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  z-index: 1;
+}
+
+.dark-band .spotlight-card::before {
+  background: radial-gradient(
+    380px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+    rgba(236, 94, 56, 0.12),
+    transparent 70%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
 }
 
 /* Button and card press micro-interactions (100-200ms) */
