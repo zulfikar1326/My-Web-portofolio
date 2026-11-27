@@ -47,6 +47,13 @@
   "hero": {
     "headline": "IT yang tidak menghambat kerja.",
     "lead": "Fresh graduate S1 Teknik Informatika dengan pengalaman langsung merawat 80+ unit PC laboratorium, membangun jaringan LAN/UTP, dan mengonfigurasi router MikroTik. Siap menangani support harian, helpdesk, hingga administrasi IT.",
+    "photo": {
+      "src": "/images/images_data.jpeg",
+      "alt": "Zulfikar Juniarto — IT Support & Systems Administrator",
+      "name": "Zulfikar Juniarto",
+      "role": "IT Support & System Specialist",
+      "status": "SIAP KERJA"
+    },
     "primaryCta": {
       "label": "Ajak kerja sama",
       "href": "#kontak"

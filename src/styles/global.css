@@ -212,6 +212,26 @@ body {
   }
 }
 
+/* 3D Perspective Card Tilt & Dribbble Hover Glare */
+.card-tilt-interactive {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 280ms var(--ease-editorial),
+    box-shadow 280ms var(--ease-editorial),
+    border-color 280ms var(--ease-editorial);
+}
+
+.tilt-glare {
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 80%
+  );
+  mix-blend-mode: overlay;
+}
+
 /* Tiered accessible reduced-motion guard */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -232,6 +252,15 @@ body {
 
   .card-interactive:hover {
     transform: none !important;
+  }
+
+  .card-tilt-interactive {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tilt-glare {
+    display: none !important;
   }
 
   .hero-enter-1,

@@ -47,6 +47,15 @@ collections:
             fields:
               - { label: "Headline Utama", name: "headline", widget: "string" }
               - { label: "Ringkasan Profil", name: "lead", widget: "text" }
+              - label: "Foto Profil"
+                name: "photo"
+                widget: "object"
+                fields:
+                  - { label: "Path Foto", name: "src", widget: "image" }
+                  - { label: "Alt Text", name: "alt", widget: "string" }
+                  - { label: "Nama Label", name: "name", widget: "string" }
+                  - { label: "Peran / Jabatan", name: "role", widget: "string" }
+                  - { label: "Status Badge", name: "status", widget: "string" }
               - label: "Metrik Ringkas"
                 name: "metrics"
                 widget: "list"

@@ -6,6 +6,14 @@ interface Metric {
   note: string;
 }
 
+interface Photo {
+  src: string;
+  alt: string;
+  name: string;
+  role: string;
+  status: string;
+}
+
 interface Props {
   availabilityFull: string;
   availabilityShort: string;
@@ -15,6 +23,7 @@ interface Props {
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   metrics: Metric[];
+  photo?: Photo;
 }
 
 const {
@@ -26,15 +35,19 @@ const {
   primaryCta,
   secondaryCta,
   metrics,
+  photo,
 } = Astro.props;
 ---
 
 <section id="beranda" class="bg-[#F5F5F2]">
-  <div class="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-24 pt-10 pb-12 md:pt-14 md:pb-16 xl:pt-[72px] xl:pb-[80px] flex flex-col gap-6 md:gap-8 xl:gap-10">
+  <div class="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-24 pt-10 pb-12 md:pt-14 md:pb-16 xl:pt-[72px] xl:pb-[80px] flex flex-col gap-8 md:gap-10 xl:gap-12">
     <!-- Top Meta -->
     <div class="flex flex-wrap items-center justify-between gap-y-2 gap-x-4 hero-enter-1">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#0E9C5C] status-pulse shrink-0" aria-hidden="true"></span>
+        <span class="relative flex h-2 w-2 shrink-0">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0E9C5C] opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-[#0E9C5C]"></span>
+        </span>
         <span class="hidden sm:inline font-mono text-[11px] xl:text-[12px] tracking-[0.8px] text-[#4E5159]">
           {availabilityFull}
         </span>
@@ -47,44 +60,93 @@ const {
       </div>
     </div>
 
-    <!-- Headline -->
-    <h1 class="text-[clamp(2.5rem,5.8vw,5.25rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-[#0E0F12] max-w-[18ch] hero-enter-2">
-      {headline}
-    </h1>
+    <!-- Main Content Split: Headline/Lead/CTAs & Dribbble Portrait Frame -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_360px] gap-8 xl:gap-14 items-center">
+      <div class="flex flex-col gap-6 md:gap-7">
+        <!-- Headline -->
+        <h1 class="text-[clamp(2.4rem,5.2vw,4.75rem)] leading-[1.03] font-semibold tracking-[-0.03em] text-[#0E0F12] max-w-[18ch] hero-enter-2">
+          {headline}
+        </h1>
 
-    <!-- Lead + Actions Row -->
-    <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 xl:gap-12 hero-enter-3">
-      <p class="text-[15px] md:text-[16px] xl:text-[17px] leading-[1.6] xl:leading-[28px] text-[#4E5159] max-w-[680px]">
-        {lead}
-      </p>
+        <!-- Lead text -->
+        <p class="text-[15px] md:text-[16px] xl:text-[17px] leading-[1.6] xl:leading-[28px] text-[#4E5159] max-w-[620px] hero-enter-3">
+          {lead}
+        </p>
 
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
-        <a
-          href={primaryCta.href}
-          class="h-[48px] px-[22px] rounded-[6px] bg-[#0E0F12] text-[#F4F4F2] hover:bg-[#24262D] text-[14px] font-semibold inline-flex items-center justify-center gap-2 btn-press whitespace-nowrap group"
-        >
-          <span>{primaryCta.label}</span>
-          <svg aria-hidden="true" class="w-4 h-4 shrink-0 icon-hover-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7" />
-            <polyline points="7 7 17 7 17 17" />
-          </svg>
-        </a>
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 hero-enter-3">
+          <a
+            href={primaryCta.href}
+            class="h-[48px] px-[22px] rounded-[6px] bg-[#0E0F12] text-[#F4F4F2] hover:bg-[#24262D] text-[14px] font-semibold inline-flex items-center justify-center gap-2 btn-press whitespace-nowrap group"
+          >
+            <span>{primaryCta.label}</span>
+            <svg aria-hidden="true" class="w-4 h-4 shrink-0 icon-hover-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </a>
 
-        <a
-          href={secondaryCta.href}
-          class="h-[48px] px-[22px] rounded-[6px] bg-[#FFFFFF] border-[1.5px] border-[#E3E3DD] text-[#0E0F12] hover:border-[#0E0F12] text-[14px] font-semibold inline-flex items-center justify-center gap-2 btn-press whitespace-nowrap group"
-        >
-          <span>{secondaryCta.label}</span>
-          <svg aria-hidden="true" class="w-4 h-4 shrink-0 icon-hover-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <polyline points="19 12 12 19 5 12" />
-          </svg>
-        </a>
+          <a
+            href={secondaryCta.href}
+            class="h-[48px] px-[22px] rounded-[6px] bg-[#FFFFFF] border-[1.5px] border-[#E3E3DD] text-[#0E0F12] hover:border-[#0E0F12] text-[14px] font-semibold inline-flex items-center justify-center gap-2 btn-press whitespace-nowrap group"
+          >
+            <span>{secondaryCta.label}</span>
+            <svg aria-hidden="true" class="w-4 h-4 shrink-0 icon-hover-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <polyline points="19 12 12 19 5 12" />
+            </svg>
+          </a>
+        </div>
       </div>
+
+      <!-- Right Column: Dribbble-Grade Interactive Portrait Card -->
+      {photo && (
+        <div class="hero-enter-3 flex justify-center lg:justify-end">
+          <div
+            class="relative w-full max-w-[320px] xl:max-w-[350px] aspect-[3/4] rounded-[16px] p-2 bg-[#FFFFFF] border border-[#E3E3DD] shadow-[0_16px_36px_-12px_rgba(0,0,0,0.08)] transition-all duration-500 hover:shadow-[0_24px_48px_-12px_rgba(200,56,15,0.14)] hover:border-[#C8380F]/50 group card-tilt-interactive"
+            data-tilt
+          >
+            <!-- Inner Image Container with Zoom Reveal -->
+            <div class="relative w-full h-full rounded-[10px] overflow-hidden bg-[#ECECE8] [isolation:isolate]">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                class="w-full h-full object-cover object-top filter grayscale contrast-[1.05] group-hover:grayscale-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05] will-change-transform"
+                loading="eager"
+              />
+
+              <!-- Subtle Ambient Sheen -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0E0F12]/80 via-[#0E0F12]/15 to-transparent pointer-events-none"></div>
+
+              <!-- Interactive Floating Glass Pill Overlay -->
+              <div class="absolute bottom-3 left-3 right-3 p-3 rounded-[8px] bg-[#0E0F12]/80 backdrop-blur-md border border-white/10 text-white flex items-center justify-between pointer-events-auto transition-transform duration-300 group-hover:translate-y-[-2px]">
+                <div class="flex flex-col">
+                  <span class="font-sans font-semibold text-[13px] tracking-[-0.2px] text-white leading-tight">
+                    {photo.name}
+                  </span>
+                  <span class="font-mono text-[10px] tracking-[0.5px] text-[#A8AAB3] pt-0.5">
+                    {photo.role}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#0E9C5C]/20 border border-[#0E9C5C]/40 text-[#0E9C5C] font-mono text-[10px] shrink-0 font-medium tracking-[0.5px]">
+                  <span class="relative flex h-1.5 w-1.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0E9C5C] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#0E9C5C]"></span>
+                  </span>
+                  <span>{photo.status}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spotlight flare container -->
+            <div class="tilt-glare absolute inset-0 rounded-[16px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+        </div>
+      )}
     </div>
 
     <!-- Metrics Strip (2x2 on mobile/tablet, 4-col on desktop) -->
-    <div class="pt-5 md:pt-7 border-t border-[#E3E3DD] grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2 md:gap-6 hero-enter-4">
+    <div class="pt-6 md:pt-8 border-t border-[#E3E3DD] grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-3 md:gap-6 hero-enter-4">
       {metrics.map((m) => (
         <div class="py-3 md:py-5 pr-3 flex flex-col gap-1.5 group card-interactive">
           <div class="font-mono text-[11px] xl:text-[12px] tracking-[0.8px] text-[#555860]">

@@ -30,6 +30,7 @@ import portfolio from '../data/portfolio.json';
       primaryCta={portfolio.hero.primaryCta}
       secondaryCta={portfolio.hero.secondaryCta}
       metrics={portfolio.hero.metrics}
+      photo={portfolio.hero.photo}
     />
 
     <SkillsSection
@@ -233,6 +234,48 @@ import portfolio from '../data/portfolio.json';
       );
 
       counterElements.forEach((el) => counterObserver.observe(el));
+    }
+
+    // Dribbble-Grade 3D Perspective Tilt & Glare Spotlighting
+    const tiltCards = document.querySelectorAll<HTMLElement>('[data-tilt]');
+
+    if (!prefersReducedMotion) {
+      tiltCards.forEach((card) => {
+        let isHovered = false;
+
+        card.addEventListener('mouseenter', () => {
+          isHovered = true;
+          card.style.transition = 'transform 120ms ease-out, box-shadow 300ms ease-out, border-color 300ms ease-out';
+        });
+
+        card.addEventListener('mousemove', (e) => {
+          if (!isHovered) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          // Gentle tilt range (max 5-6 deg)
+          const rotateX = ((centerY - y) / centerY) * 6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+
+          // Glare spotlight follows mouse
+          const glare = card.querySelector<HTMLElement>('.tilt-glare');
+          if (glare) {
+            glare.style.setProperty('--mouse-x', `${((x / rect.width) * 100).toFixed(1)}%`);
+            glare.style.setProperty('--mouse-y', `${((y / rect.height) * 100).toFixed(1)}%`);
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          isHovered = false;
+          card.style.transition = 'transform 550ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 550ms ease-out, border-color 300ms ease-out';
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
     }
   </script>
 </BaseLayout>

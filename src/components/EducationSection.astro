@@ -68,10 +68,13 @@ const { num, kicker, heading, support, items, research } = Astro.props;
         ))}
       </div>
 
-      <!-- Research Callout Card -->
-      <aside class="bg-[#FBEBE3] border border-[#F2C9BA] rounded-[12px] p-5 md:p-7 xl:p-8 flex flex-col gap-3.5 md:gap-4 card-interactive hover:shadow-md reveal-on-scroll stagger-2">
+      <!-- Research Callout Card (Dribbble 3D Tilt Card) -->
+      <aside
+        class="relative overflow-hidden bg-[#FBEBE3] border border-[#F2C9BA] rounded-[16px] p-5 md:p-7 xl:p-8 flex flex-col gap-3.5 md:gap-4 card-interactive card-tilt-interactive hover:shadow-[0_20px_40px_-15px_rgba(200,56,15,0.15)] hover:border-[#C8380F]/50 reveal-on-scroll stagger-2 group"
+        data-tilt
+      >
         <div class="flex items-center justify-between gap-4">
-          <span class="px-2.5 py-1 rounded-[4px] bg-[#C8380F] text-[#F4F4F2] font-mono text-[11px] font-semibold tracking-[0.8px]">
+          <span class="px-2.5 py-1 rounded-[4px] bg-[#C8380F] text-[#F4F4F2] font-mono text-[11px] font-semibold tracking-[0.8px] shadow-sm">
             {research.tag}
           </span>
           <span class="font-mono text-[12px] text-[#4E5159] tabular-nums">
@@ -79,7 +82,7 @@ const { num, kicker, heading, support, items, research } = Astro.props;
           </span>
         </div>
 
-        <h3 class="text-[19px] md:text-[22px] leading-[1.28] font-semibold tracking-[-0.4px] text-[#0E0F12]">
+        <h3 class="text-[19px] md:text-[22px] leading-[1.28] font-semibold tracking-[-0.4px] text-[#0E0F12] group-hover:text-[#C8380F] transition-colors duration-200">
           {research.title}
         </h3>
 
@@ -89,11 +92,14 @@ const { num, kicker, heading, support, items, research } = Astro.props;
 
         <div class="flex flex-wrap gap-1.5 md:gap-2 pt-1">
           {research.stack.map((tech) => (
-            <span class="px-2.5 py-[5px] rounded-[4px] bg-[#FFFFFF] font-mono text-[11px] md:text-[12px] text-[#0E0F12]">
+            <span class="px-2.5 py-[5px] rounded-[4px] bg-[#FFFFFF] border border-[#F2C9BA]/60 font-mono text-[11px] md:text-[12px] text-[#0E0F12] shadow-xs hover:border-[#C8380F] hover:bg-[#C8380F] hover:text-[#FFFFFF] hover:scale-105 transition-all duration-150 cursor-default">
               {tech}
             </span>
           ))}
         </div>
+
+        <!-- Spotlight Glare -->
+        <div class="tilt-glare absolute inset-0 rounded-[16px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
       </aside>
     </div>
   </div>

@@ -24,10 +24,10 @@ const { monogram, brandName, nav, phone, cvPath, cvLabel } = Astro.props;
       href="#beranda"
       class="flex items-center gap-2.5 md:gap-3 shrink-0 group rounded-md"
     >
-      <span class="w-[30px] h-[30px] md:w-[32px] md:h-[32px] rounded-[6px] bg-[#0E0F12] text-[#F4F4F2] font-mono text-[11px] md:text-[12px] font-semibold flex items-center justify-center btn-press group-hover:bg-[#C8380F]">
+      <span class="w-[30px] h-[30px] md:w-[32px] md:h-[32px] rounded-[6px] bg-[#0E0F12] text-[#F4F4F2] font-mono text-[11px] md:text-[12px] font-semibold flex items-center justify-center btn-press group-hover:bg-[#C8380F] group-hover:rotate-6 group-hover:scale-105 transition-all duration-300 shadow-xs">
         {monogram}
       </span>
-      <span class="text-[14px] md:text-[15px] font-semibold text-[#0E0F12] whitespace-nowrap">
+      <span class="text-[14px] md:text-[15px] font-semibold text-[#0E0F12] whitespace-nowrap group-hover:text-[#C8380F] transition-colors">
         {brandName}
       </span>
     </a>
@@ -64,10 +64,10 @@ const { monogram, brandName, nav, phone, cvPath, cvLabel } = Astro.props;
       <!-- Desktop & Tablet Unduh CV CTA -->
       <a
         href={cvPath}
-        class="hidden md:inline-flex items-center gap-2 h-[42px] md:h-[44px] xl:h-[42px] px-4 xl:px-[18px] rounded-[6px] border-[1.5px] border-[#0E0F12] text-[14px] font-semibold text-[#0E0F12] hover:bg-[#0E0F12] hover:text-[#F4F4F2] btn-press whitespace-nowrap"
+        class="hidden md:inline-flex items-center gap-2 h-[42px] md:h-[44px] xl:h-[42px] px-4 xl:px-[18px] rounded-[6px] border-[1.5px] border-[#0E0F12] text-[14px] font-semibold text-[#0E0F12] hover:bg-[#0E0F12] hover:text-[#F4F4F2] btn-press whitespace-nowrap group"
       >
         <span>{cvLabel}</span>
-        <svg aria-hidden="true" class="w-[15px] h-[15px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg aria-hidden="true" class="w-[15px] h-[15px] shrink-0 group-hover:translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <polyline points="7 10 12 15 17 10" />
           <line x1="12" y1="15" x2="12" y2="3" />

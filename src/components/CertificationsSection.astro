@@ -48,14 +48,14 @@ const { num, kicker, heading, support, note, items } = Astro.props;
 
       <!-- Rows (Responsive stacked on mobile/tablet, 4-col editorial table on lg+) -->
       {items.map((cert, index) => (
-        <article class={`border-b border-[#2A2C32] py-4.5 md:py-5 lg:py-[22px] transition-colors hover:bg-[#16181F] lg:px-3 lg:-mx-3 rounded-[6px] reveal-on-scroll stagger-${(index % 4) + 1}`}>
+        <article class={`border-b border-[#2A2C32] py-4.5 md:py-5 lg:py-[22px] transition-all duration-200 hover:bg-[#181A22] hover:pl-5 lg:px-4 lg:-mx-4 rounded-[8px] reveal-on-scroll stagger-${(index % 4) + 1} group cursor-default`}>
           <!-- Mobile/Tablet Layout -->
           <div class="flex flex-col gap-1.5 lg:hidden">
             <div class="flex items-center justify-between gap-4 font-mono">
-              <span class="text-[12px] text-[#EC5E38] tabular-nums">{cert.num}</span>
-              <span class="text-[11px] text-[#A8AAB3] tabular-nums">{cert.year}</span>
+              <span class="text-[12px] text-[#EC5E38] tabular-nums font-semibold">{cert.num}</span>
+              <span class="text-[11px] text-[#A8AAB3] tabular-nums group-hover:text-[#F4F4F2]">{cert.year}</span>
             </div>
-            <h3 class="text-[16px] font-semibold text-[#F4F4F2]">
+            <h3 class="text-[16px] font-semibold text-[#F4F4F2] group-hover:text-[#EC5E38] transition-colors">
               {cert.name}
             </h3>
             <div class="font-mono text-[11px] text-[#A8AAB3]">
@@ -68,11 +68,11 @@ const { num, kicker, heading, support, note, items } = Astro.props;
 
           <!-- Desktop 4-Column Row -->
           <div class="hidden lg:grid grid-cols-[48px_340px_1fr_110px] xl:grid-cols-[48px_380px_1fr_110px] gap-8 items-start">
-            <div class="font-mono text-[12px] text-[#EC5E38] tabular-nums pt-0.5">
+            <div class="font-mono text-[12px] text-[#EC5E38] tabular-nums pt-0.5 font-semibold group-hover:scale-110 transition-transform origin-left">
               {cert.num}
             </div>
             <div class="flex flex-col gap-1">
-              <h3 class="text-[16px] leading-[1.35] font-semibold text-[#F4F4F2]">
+              <h3 class="text-[16px] leading-[1.35] font-semibold text-[#F4F4F2] group-hover:text-[#EC5E38] transition-colors duration-200">
                 {cert.name}
               </h3>
               <div class="font-mono text-[12px] text-[#A8AAB3]">
@@ -82,7 +82,7 @@ const { num, kicker, heading, support, note, items } = Astro.props;
             <p class="text-[14px] leading-[22px] text-[#A8AAB3]">
               {cert.focus}
             </p>
-            <div class="font-mono text-[12px] text-[#A8AAB3] text-right tabular-nums pt-0.5">
+            <div class="font-mono text-[12px] text-[#A8AAB3] text-right tabular-nums pt-0.5 group-hover:text-[#F4F4F2] transition-colors">
               {cert.year}
             </div>
           </div>

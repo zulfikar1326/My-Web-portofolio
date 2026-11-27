@@ -38,19 +38,23 @@ const { num, kicker, heading, support, items } = Astro.props;
     <!-- 2-Column Editorial Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 xl:gap-y-8">
       {items.map((skill, index) => (
-        <article class={`border-t border-[#E3E3DD] pt-6 pb-4 md:py-6 px-4 -mx-4 rounded-[8px] flex flex-col gap-3.5 md:gap-4 card-interactive hover:bg-[#FFFFFF]/70 hover:border-[#C8380F]/40 reveal-on-scroll stagger-${(index % 4) + 1}`}>
+        <article class={`border-t border-[#E3E3DD] pt-6 pb-4 md:py-6 px-4 -mx-4 rounded-[10px] flex flex-col gap-3.5 md:gap-4 card-interactive hover:bg-[#FFFFFF] hover:shadow-[0_12px_28px_-10px_rgba(0,0,0,0.06)] hover:border-[#C8380F]/40 reveal-on-scroll stagger-${(index % 4) + 1} group`}>
           <div class="flex items-center gap-2.5">
-            <span class="font-mono text-[12px] text-[#C8380F] tabular-nums">{skill.num}</span>
-            <h3 class="text-[17px] md:text-[18px] font-semibold tracking-[-0.3px] text-[#0E0F12]">
+            <span class="font-mono text-[12px] text-[#C8380F] tabular-nums font-semibold">{skill.num}</span>
+            <h3 class="text-[17px] md:text-[18px] font-semibold tracking-[-0.3px] text-[#0E0F12] group-hover:text-[#C8380F] transition-colors duration-200">
               {skill.title}
             </h3>
           </div>
           <p class="text-[14px] md:text-[15px] leading-[23px] text-[#4E5159]">
             {skill.description}
           </p>
-          <p class="font-mono text-[12px] leading-[19px] text-[#555860]">
-            {skill.tools}
-          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            {skill.tools.split('·').map((tool) => (
+              <span class="px-2 py-0.5 rounded-[4px] bg-[#FFFFFF] border border-[#E3E3DD] font-mono text-[11px] text-[#4E5159] hover:border-[#C8380F]/60 hover:text-[#0E0F12] hover:bg-[#FDF9F7] transition-all duration-150 cursor-default">
+                {tool.trim()}
+              </span>
+            ))}
+          </div>
         </article>
       ))}
     </div>

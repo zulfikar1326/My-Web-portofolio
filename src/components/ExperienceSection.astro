@@ -41,14 +41,14 @@ const { num, kicker, heading, support, items } = Astro.props;
     <!-- Experience List -->
     <div class="flex flex-col">
       {items.map((exp, index) => (
-        <article class={`border-t border-[#E3E3DD] py-7 md:py-8 xl:py-9 px-4 -mx-4 rounded-[8px] grid grid-cols-1 lg:grid-cols-[180px_1fr_160px] gap-4 lg:gap-12 items-start card-interactive hover:bg-[#F9F9F7] reveal-on-scroll stagger-${index + 1}`}>
+        <article class={`border-t border-[#E3E3DD] py-7 md:py-8 xl:py-9 px-4 -mx-4 rounded-[10px] grid grid-cols-1 lg:grid-cols-[180px_1fr_160px] gap-4 lg:gap-12 items-start card-interactive hover:bg-[#F9F9F7] hover:border-l-[3px] hover:border-[#C8380F] hover:pl-5 reveal-on-scroll stagger-${index + 1} group transition-all duration-200`}>
           <!-- Period + Mobile Metric -->
           <div class="flex items-baseline justify-between gap-4">
             <span class="font-mono text-[12px] tracking-[0.6px] text-[#555860] whitespace-nowrap">
               {exp.period}
             </span>
             <div class="lg:hidden flex items-baseline gap-2">
-              <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#0E0F12] tabular-nums">
+              <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#0E0F12] tabular-nums group-hover:text-[#C8380F] transition-colors">
                 {exp.metricValue}
               </span>
               <span class="font-mono text-[11px] text-[#555860]">
@@ -59,7 +59,7 @@ const { num, kicker, heading, support, items } = Astro.props;
 
           <!-- Main Details -->
           <div class="flex flex-col gap-2.5">
-            <h3 class="text-[19px] md:text-[21px] xl:text-[22px] leading-[1.3] font-semibold tracking-[-0.4px] text-[#0E0F12]">
+            <h3 class="text-[19px] md:text-[21px] xl:text-[22px] leading-[1.3] font-semibold tracking-[-0.4px] text-[#0E0F12] group-hover:text-[#C8380F] transition-colors duration-200">
               {exp.role}
             </h3>
             <div class="font-mono text-[13px] text-[#C8380F]">
@@ -70,7 +70,7 @@ const { num, kicker, heading, support, items } = Astro.props;
             </p>
             <div class="flex flex-wrap gap-2 pt-1.5">
               {exp.tags.map((tag) => (
-                <span class="px-2.5 py-1 rounded-[4px] bg-[#F5F5F2] border border-[#E3E3DD] font-mono text-[12px] text-[#4E5159] whitespace-nowrap">
+                <span class="px-2.5 py-1 rounded-[4px] bg-[#F5F5F2] border border-[#E3E3DD] font-mono text-[12px] text-[#4E5159] whitespace-nowrap hover:border-[#C8380F]/50 hover:bg-[#FFFFFF] hover:text-[#0E0F12] hover:scale-105 transition-all duration-150 cursor-default">
                   {tag}
                 </span>
               ))}
@@ -78,8 +78,8 @@ const { num, kicker, heading, support, items } = Astro.props;
           </div>
 
           <!-- Desktop Metric Col -->
-          <div class="hidden lg:flex flex-col items-end gap-1">
-            <div class="text-[40px] leading-none font-semibold tracking-[-1.4px] text-[#0E0F12] tabular-nums">
+          <div class="hidden lg:flex flex-col items-end gap-1 group-hover:scale-105 transition-transform duration-300 origin-right">
+            <div class="text-[40px] leading-none font-semibold tracking-[-1.4px] text-[#0E0F12] tabular-nums group-hover:text-[#C8380F] transition-colors">
               {exp.metricValue}
             </div>
             <div class="font-mono text-[12px] text-[#555860] whitespace-nowrap">
