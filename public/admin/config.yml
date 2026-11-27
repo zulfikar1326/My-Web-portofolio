@@ -1,0 +1,132 @@
+backend:
+  name: github
+  # Ganti dengan username/nama-repo GitHub Anda sebelum mengaktifkan CMS online
+  repo: USERNAME/zulfikar-portfolio
+  branch: main
+
+# Untuk testing CMS secara lokal tanpa login GitHub, jalankan: npx decap-server
+local_backend: true
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "portfolio"
+    label: "Data Portofolio"
+    files:
+      - label: "Konten Utama CV & Portofolio"
+        name: "main"
+        file: "src/data/portfolio.json"
+        fields:
+          - label: "Informasi Situs"
+            name: "site"
+            widget: "object"
+            fields:
+              - { label: "Judul Browser", name: "title", widget: "string" }
+              - { label: "Deskripsi SEO", name: "description", widget: "text" }
+              - { label: "Inisial Monogram", name: "monogram", widget: "string" }
+              - { label: "Nama Lengkap", name: "brandName", widget: "string" }
+              - { label: "Lokasi Singkat", name: "locationShort", widget: "string" }
+              - { label: "Lokasi Lengkap", name: "locationFull", widget: "string" }
+              - { label: "Status Singkat (Mobile)", name: "availabilityShort", widget: "string" }
+              - { label: "Status Lengkap (Desktop)", name: "availabilityFull", widget: "string" }
+              - { label: "Status Footer", name: "availabilityFooter", widget: "string" }
+              - { label: "Teks Copyright", name: "copyright", widget: "string" }
+
+          - label: "Kontak"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Nomor Telepon", name: "phone", widget: "string" }
+              - { label: "Path / Link CV", name: "cvPath", widget: "string" }
+              - { label: "Label Tombol CV", name: "cvLabel", widget: "string" }
+
+          - label: "Hero & Metrik"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Headline Utama", name: "headline", widget: "string" }
+              - { label: "Ringkasan Profil", name: "lead", widget: "text" }
+              - label: "Metrik Ringkas"
+                name: "metrics"
+                widget: "list"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Label Mobile", name: "labelShort", widget: "string" }
+                  - { label: "Angka", name: "value", widget: "string" }
+                  - { label: "Catatan", name: "note", widget: "string" }
+
+          - label: "Keahlian"
+            name: "skillsSection"
+            widget: "object"
+            fields:
+              - { label: "Judul Bagian", name: "heading", widget: "string" }
+              - { label: "Subjudul", name: "support", widget: "text" }
+              - label: "Daftar Keahlian"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Nomor", name: "num", widget: "string" }
+                  - { label: "Judul Area", name: "title", widget: "string" }
+                  - { label: "Deskripsi", name: "description", widget: "text" }
+                  - { label: "Tools (dipisah ·)", name: "tools", widget: "string" }
+
+          - label: "Pengalaman Kerja"
+            name: "experienceSection"
+            widget: "object"
+            fields:
+              - { label: "Judul Bagian", name: "heading", widget: "string" }
+              - { label: "Subjudul", name: "support", widget: "text" }
+              - label: "Riwayat Kerja"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Periode", name: "period", widget: "string" }
+                  - { label: "Posisi / Peran", name: "role", widget: "string" }
+                  - { label: "Perusahaan & Kota", name: "organization", widget: "string" }
+                  - { label: "Deskripsi Tugas", name: "description", widget: "text" }
+                  - { label: "Tags", name: "tags", widget: "list" }
+                  - { label: "Angka Highlight", name: "metricValue", widget: "string" }
+                  - { label: "Satuan Highlight", name: "metricUnit", widget: "string" }
+
+          - label: "Sertifikasi"
+            name: "certificationsSection"
+            widget: "object"
+            fields:
+              - { label: "Judul Bagian", name: "heading", widget: "string" }
+              - { label: "Subjudul", name: "support", widget: "text" }
+              - { label: "Catatan Kaki", name: "note", widget: "string" }
+              - label: "Daftar Sertifikat"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Nomor", name: "num", widget: "string" }
+                  - { label: "Nama Sertifikat", name: "name", widget: "string" }
+                  - { label: "Penyelenggara", name: "issuer", widget: "string" }
+                  - { label: "Fokus Kompetensi", name: "focus", widget: "text" }
+                  - { label: "Tahun", name: "year", widget: "string" }
+
+          - label: "Pendidikan & Riset"
+            name: "educationSection"
+            widget: "object"
+            fields:
+              - { label: "Judul Bagian", name: "heading", widget: "string" }
+              - { label: "Subjudul", name: "support", widget: "text" }
+              - label: "Pendidikan Formal"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Jenjang", name: "degree", widget: "string" }
+                  - { label: "Institusi", name: "school", widget: "string" }
+                  - { label: "Tahun & IPK", name: "meta", widget: "string" }
+                  - { label: "Deskripsi", name: "description", widget: "text" }
+              - label: "Kartu Riset Skripsi"
+                name: "research"
+                widget: "object"
+                fields:
+                  - { label: "Tag", name: "tag", widget: "string" }
+                  - { label: "Tahun", name: "year", widget: "string" }
+                  - { label: "Judul Riset", name: "title", widget: "string" }
+                  - { label: "Ringkasan", name: "description", widget: "text" }
+                  - { label: "Tech Stack", name: "stack", widget: "list" }

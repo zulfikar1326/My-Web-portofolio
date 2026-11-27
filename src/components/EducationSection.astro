@@ -1,0 +1,100 @@
+---
+interface EduItem {
+  degree: string;
+  school: string;
+  meta: string;
+  description: string;
+}
+
+interface Research {
+  tag: string;
+  year: string;
+  title: string;
+  description: string;
+  stack: string[];
+}
+
+interface Props {
+  num: string;
+  kicker: string;
+  heading: string;
+  support: string;
+  items: EduItem[];
+  research: Research;
+}
+
+const { num, kicker, heading, support, items, research } = Astro.props;
+---
+
+<section id="pendidikan" class="bg-[#F5F5F2] scroll-mt-20">
+  <div class="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-24 py-12 md:py-16 xl:py-[88px] flex flex-col gap-7 md:gap-9 xl:gap-10">
+    <!-- Section Head -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-12">
+      <div class="flex flex-col gap-2.5 flex-1">
+        <div class="flex items-center gap-2 font-mono text-[12px]">
+          <span class="text-[#C8380F] tabular-nums">{num}</span>
+          <span class="text-[#555860] tracking-[1px]">{kicker}</span>
+        </div>
+        <h2 class="text-[28px] md:text-[34px] xl:text-[38px] leading-[1.15] font-semibold tracking-[-0.025em] text-[#0E0F12]">
+          {heading}
+        </h2>
+      </div>
+      <p class="text-[14px] md:text-[15px] leading-[23px] text-[#4E5159] lg:w-[360px] shrink-0">
+        {support}
+      </p>
+    </div>
+
+    <!-- Education + Research Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-[1fr_480px] gap-8 xl:gap-12 items-start">
+      <!-- Edu List -->
+      <div class="flex flex-col">
+        {items.map((edu) => (
+          <article class="border-t border-[#E3E3DD] py-5 md:py-6 flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] md:text-[12px] tracking-[0.8px] text-[#C8380F]">
+                {edu.degree}
+              </span>
+              <span class="font-mono text-[12px] text-[#555860]">
+                {edu.meta}
+              </span>
+            </div>
+            <h3 class="text-[18px] md:text-[20px] font-semibold text-[#0E0F12]">
+              {edu.school}
+            </h3>
+            <p class="text-[14px] md:text-[15px] leading-[22px] md:leading-[24px] text-[#4E5159]">
+              {edu.description}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <!-- Research Callout Card -->
+      <aside class="bg-[#FBEBE3] border border-[#F2C9BA] rounded-[12px] p-5 md:p-7 xl:p-8 flex flex-col gap-3.5 md:gap-4">
+        <div class="flex items-center justify-between gap-4">
+          <span class="px-2.5 py-1 rounded-[4px] bg-[#C8380F] text-[#F4F4F2] font-mono text-[11px] font-semibold tracking-[0.8px]">
+            {research.tag}
+          </span>
+          <span class="font-mono text-[12px] text-[#4E5159] tabular-nums">
+            {research.year}
+          </span>
+        </div>
+
+        <h3 class="text-[19px] md:text-[22px] leading-[1.28] font-semibold tracking-[-0.4px] text-[#0E0F12]">
+          {research.title}
+        </h3>
+
+        <p class="text-[14px] md:text-[15px] leading-[22px] md:leading-[24px] text-[#4E5159]">
+          {research.description}
+        </p>
+
+        <div class="flex flex-wrap gap-1.5 md:gap-2 pt-1">
+          {research.stack.map((tech) => (
+            <span class="px-2.5 py-[5px] rounded-[4px] bg-[#FFFFFF] font-mono text-[11px] md:text-[12px] text-[#0E0F12]">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

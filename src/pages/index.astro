@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import CertificationsSection from '../components/CertificationsSection.astro';
+import EducationSection from '../components/EducationSection.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+import portfolio from '../data/portfolio.json';
+---
+
+<BaseLayout title={portfolio.site.title} description={portfolio.site.description}>
+  <Navbar
+    monogram={portfolio.site.monogram}
+    brandName={portfolio.site.brandName}
+    nav={portfolio.nav}
+    phone={portfolio.contact.phone}
+    cvPath={portfolio.contact.cvPath}
+    cvLabel={portfolio.contact.cvLabel}
+  />
+
+  <main id="main-content">
+    <HeroSection
+      availabilityFull={portfolio.site.availabilityFull}
+      availabilityShort={portfolio.site.availabilityShort}
+      locationShort={portfolio.site.locationShort}
+      headline={portfolio.hero.headline}
+      lead={portfolio.hero.lead}
+      primaryCta={portfolio.hero.primaryCta}
+      secondaryCta={portfolio.hero.secondaryCta}
+      metrics={portfolio.hero.metrics}
+    />
+
+    <SkillsSection
+      num={portfolio.skillsSection.num}
+      kicker={portfolio.skillsSection.kicker}
+      heading={portfolio.skillsSection.heading}
+      support={portfolio.skillsSection.support}
+      items={portfolio.skillsSection.items}
+    />
+
+    <ExperienceSection
+      num={portfolio.experienceSection.num}
+      kicker={portfolio.experienceSection.kicker}
+      heading={portfolio.experienceSection.heading}
+      support={portfolio.experienceSection.support}
+      items={portfolio.experienceSection.items}
+    />
+
+    <CertificationsSection
+      num={portfolio.certificationsSection.num}
+      kicker={portfolio.certificationsSection.kicker}
+      heading={portfolio.certificationsSection.heading}
+      support={portfolio.certificationsSection.support}
+      note={portfolio.certificationsSection.note}
+      items={portfolio.certificationsSection.items}
+    />
+
+    <EducationSection
+      num={portfolio.educationSection.num}
+      kicker={portfolio.educationSection.kicker}
+      heading={portfolio.educationSection.heading}
+      support={portfolio.educationSection.support}
+      items={portfolio.educationSection.items}
+      research={portfolio.educationSection.research}
+    />
+
+    <ContactFooter
+      availabilityFooter={portfolio.site.availabilityFooter}
+      heading={portfolio.contactSection.heading}
+      locationFull={portfolio.site.locationFull}
+      email={portfolio.contact.email}
+      phone={portfolio.contact.phone}
+      monogram={portfolio.site.monogram}
+      copyright={portfolio.site.copyright}
+    />
+  </main>
+
+  <!-- Live Toast Notification for Clipboard Feedback -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    hidden
+    class="copy-toast fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-[6px] bg-[#0E0F12] border border-[#2A2C32] text-[#F4F4F2] font-mono text-[12px] shadow-lg flex items-center gap-2"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#0E9C5C]" aria-hidden="true"></span>
+    <span id="copy-toast-text">Tersalin ke clipboard</span>
+  </div>
+
+  <script>
+    // Mobile drawer toggle
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    function setDrawer(open: boolean) {
+      if (!menuToggle || !mobileDrawer || !iconOpen || !iconClose) return;
+      mobileDrawer.hidden = !open;
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    }
+
+    menuToggle?.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setDrawer(!isOpen);
+    });
+
+    document.querySelectorAll('[data-mobile-link]').forEach((link) => {
+      link.addEventListener('click', () => setDrawer(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+        setDrawer(false);
+        menuToggle.focus();
+      }
+    });
+
+    // Copy to clipboard micro-interaction
+    const toast = document.getElementById('copy-toast');
+    const toastText = document.getElementById('copy-toast-text');
+    let toastTimer: number | undefined;
+
+    function showToast(message: string) {
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.hidden = false;
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.hidden = true;
+      }, 2200);
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copyText;
+        const label = btn.dataset.copyLabel || 'Teks';
+        if (!text) return;
+
+        try {
+          await navigator.clipboard.writeText(text);
+          const statusEl = btn.querySelector('[data-copy-status]');
+          if (statusEl) {
+            statusEl.classList.remove('hidden');
+            window.setTimeout(() => statusEl.classList.add('hidden'), 1800);
+          }
+          showToast(`${label} (${text}) tersalin`);
+        } catch {
+          showToast(`Salin manual: ${text}`);
+        }
+      });
+    });
+  </script>
+</BaseLayout>

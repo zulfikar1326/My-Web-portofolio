@@ -1,0 +1,159 @@
+---
+interface NavItem {
+  num: string;
+  label: string;
+  href: string;
+}
+
+interface Props {
+  monogram: string;
+  brandName: string;
+  nav: NavItem[];
+  phone: string;
+  cvPath: string;
+  cvLabel: string;
+}
+
+const { monogram, brandName, nav, phone, cvPath, cvLabel } = Astro.props;
+---
+
+<header class="sticky top-0 z-40 w-full bg-[#F5F5F2]/95 backdrop-blur-md border-b border-[#E3E3DD]">
+  <div class="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-24 h-[68px] md:h-[76px] xl:h-[80px] flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <a
+      href="#beranda"
+      class="flex items-center gap-2.5 md:gap-3 shrink-0 group rounded-md"
+    >
+      <span class="w-[30px] h-[30px] md:w-[32px] md:h-[32px] rounded-[6px] bg-[#0E0F12] text-[#F4F4F2] font-mono text-[11px] md:text-[12px] font-semibold flex items-center justify-center btn-press group-hover:bg-[#C8380F]">
+        {monogram}
+      </span>
+      <span class="text-[14px] md:text-[15px] font-semibold text-[#0E0F12] whitespace-nowrap">
+        {brandName}
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Navigasi utama" class="hidden xl:flex items-center gap-7">
+      {nav.map((item, idx) => (
+        <a
+          href={item.href}
+          class="nav-link-line flex items-center gap-1.5 py-1 text-[14px] whitespace-nowrap transition-colors"
+        >
+          <span class={`font-mono text-[12px] tabular-nums ${idx === 0 ? 'text-[#C8380F]' : 'text-[#555860]'}`}>
+            {item.num}
+          </span>
+          <span class={idx === 0 ? 'font-semibold text-[#0E0F12]' : 'font-medium text-[#4E5159] hover:text-[#0E0F12]'}>
+            {item.label}
+          </span>
+        </a>
+      ))}
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2 md:gap-3 xl:gap-5 shrink-0">
+      <button
+        type="button"
+        data-copy-text={phone}
+        data-copy-label="Nomor telepon"
+        class="hidden xl:inline-flex items-center gap-1.5 font-mono text-[13px] text-[#4E5159] hover:text-[#0E0F12] py-1.5 px-2 rounded-md hover:bg-[#EAEAE5] btn-press cursor-pointer"
+        title="Klik untuk menyalin nomor telepon"
+      >
+        <span>{phone}</span>
+      </button>
+
+      <!-- Desktop & Tablet Unduh CV CTA -->
+      <a
+        href={cvPath}
+        class="hidden md:inline-flex items-center gap-2 h-[42px] md:h-[44px] xl:h-[42px] px-4 xl:px-[18px] rounded-[6px] border-[1.5px] border-[#0E0F12] text-[14px] font-semibold text-[#0E0F12] hover:bg-[#0E0F12] hover:text-[#F4F4F2] btn-press whitespace-nowrap"
+      >
+        <span>{cvLabel}</span>
+        <svg aria-hidden="true" class="w-[15px] h-[15px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+      </a>
+
+      <!-- Mobile Unduh CV Icon Button (44x44 tap target) -->
+      <a
+        href={cvPath}
+        aria-label={cvLabel}
+        title={cvLabel}
+        class="md:hidden w-[44px] h-[44px] rounded-[6px] border-[1.5px] border-[#0E0F12] text-[#0E0F12] flex items-center justify-center hover:bg-[#0E0F12] hover:text-[#F4F4F2] btn-press"
+      >
+        <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+      </a>
+
+      <!-- Mobile / Tablet Menu Button (44x44 tap target) -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        class="xl:hidden w-[44px] h-[44px] rounded-[6px] bg-[#FFFFFF] border-[1.5px] border-[#E3E3DD] text-[#0E0F12] flex items-center justify-center hover:border-[#0E0F12] btn-press cursor-pointer"
+      >
+        <svg id="menu-icon-open" aria-hidden="true" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+        <svg id="menu-icon-close" aria-hidden="true" class="w-[18px] h-[18px] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile / Tablet Collapsible Navigation Drawer -->
+  <div
+    id="mobile-drawer"
+    hidden
+    class="xl:hidden border-t border-[#E3E3DD] bg-[#F5F5F2] px-5 md:px-10 py-5"
+  >
+    <nav aria-label="Navigasi seluler" class="flex flex-col gap-1">
+      {nav.map((item, idx) => (
+        <a
+          href={item.href}
+          data-mobile-link
+          class="flex items-center justify-between min-h-[44px] px-3 rounded-[6px] hover:bg-[#FFFFFF] transition-colors"
+        >
+          <span class="flex items-center gap-3">
+            <span class={`font-mono text-[12px] tabular-nums ${idx === 0 ? 'text-[#C8380F]' : 'text-[#555860]'}`}>
+              {item.num}
+            </span>
+            <span class="text-[15px] font-medium text-[#0E0F12]">
+              {item.label}
+            </span>
+          </span>
+          <svg aria-hidden="true" class="w-4 h-4 text-[#555860]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      ))}
+    </nav>
+    <div class="mt-4 pt-4 border-t border-[#E3E3DD] flex flex-wrap items-center justify-between gap-3">
+      <button
+        type="button"
+        data-copy-text={phone}
+        data-copy-label="Nomor telepon"
+        class="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-[6px] bg-[#FFFFFF] border border-[#E3E3DD] font-mono text-[13px] text-[#0E0F12] btn-press cursor-pointer"
+      >
+        <span>{phone}</span>
+        <span class="text-[11px] text-[#555860]">(Salin)</span>
+      </button>
+      <a
+        href={cvPath}
+        class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[6px] bg-[#0E0F12] text-[#F4F4F2] text-[14px] font-semibold btn-press"
+      >
+        {cvLabel}
+      </a>
+    </div>
+  </div>
+</header>

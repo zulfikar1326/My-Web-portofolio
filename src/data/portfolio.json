@@ -1,0 +1,198 @@
+{
+  "site": {
+    "title": "Zulfikar Juniarto — IT Support & Systems Administrator",
+    "description": "Portofolio Zulfikar Juniarto, Fresh Graduate S1 Teknik Informatika. Berpengalaman merawat 80+ unit PC laboratorium, instalasi LAN/UTP, konfigurasi MikroTik, AWS Cloud dasar, dan otomasi administrasi.",
+    "monogram": "ZJ",
+    "brandName": "Zulfikar Juniarto",
+    "locationShort": "KOSAMBI, TANGERANG · GMT+7",
+    "locationFull": "Kosambi, Tangerang · Banten, Indonesia",
+    "availabilityShort": "TERBUKA · IT SUPPORT & ADMIN IT",
+    "availabilityFull": "TERBUKA UNTUK IT SUPPORT · HELPDESK · ADMINISTRASI IT",
+    "availabilityFooter": "TERBUKA UNTUK POSISI FULL-TIME MAUPUN MAGANG",
+    "copyright": "© 2026 Zulfikar Juniarto — dibuat dengan teliti."
+  },
+  "nav": [
+    { "num": "01", "label": "Beranda", "href": "#beranda" },
+    { "num": "02", "label": "Keahlian", "href": "#keahlian" },
+    { "num": "03", "label": "Pengalaman", "href": "#pengalaman" },
+    { "num": "04", "label": "Sertifikasi", "href": "#sertifikasi" },
+    { "num": "05", "label": "Pendidikan", "href": "#pendidikan" }
+  ],
+  "contact": {
+    "email": "zjuniarto@gmail.com",
+    "phone": "0851-9948-0467",
+    "cvPath": "/cv",
+    "cvLabel": "Unduh CV"
+  },
+  "hero": {
+    "headline": "IT yang tidak menghambat kerja.",
+    "lead": "Fresh graduate S1 Teknik Informatika dengan pengalaman langsung merawat 80+ unit PC laboratorium, membangun jaringan LAN/UTP, dan mengonfigurasi router MikroTik. Siap menangani support harian, helpdesk, hingga administrasi IT.",
+    "primaryCta": { "label": "Ajak kerja sama", "href": "#kontak" },
+    "secondaryCta": { "label": "Lihat pengalaman", "href": "#pengalaman" },
+    "metrics": [
+      {
+        "label": "UNIT PC LABORATORIUM",
+        "labelShort": "UNIT PC LAB",
+        "value": "80+",
+        "note": "terawat 2019—2020"
+      },
+      {
+        "label": "UNIT / HARI",
+        "labelShort": "UNIT / HARI",
+        "value": "500+",
+        "note": "rekap inbound–outbound"
+      },
+      {
+        "label": "IPK S1 INFORMATIKA",
+        "labelShort": "IPK S1",
+        "value": "3.45",
+        "note": "lulus 2026"
+      },
+      {
+        "label": "SERTIFIKASI",
+        "labelShort": "SERTIFIKASI",
+        "value": "6",
+        "note": "cloud · jaringan · otomasi"
+      }
+    ]
+  },
+  "skillsSection": {
+    "num": "02",
+    "kicker": "KEAHLIAN",
+    "heading": "Empat area, satu tanggung jawab.",
+    "support": "Dari merawat perangkat sampai merapikan data — area yang saya pegang sehari-hari.",
+    "items": [
+      {
+        "num": "01",
+        "title": "IT Support & Helpdesk",
+        "description": "Maintenance hardware & software, troubleshooting, instalasi OS, dan pendampingan pengguna.",
+        "tools": "Hardware repair · Troubleshooting · Instalasi OS · Asset management"
+      },
+      {
+        "num": "02",
+        "title": "Jaringan & Infrastruktur",
+        "description": "Instalasi LAN/UTP, crimping, subnetting, hingga routing dan bandwidth dasar di MikroTik.",
+        "tools": "TCP/IP · Subnetting · MikroTik · Bandwidth"
+      },
+      {
+        "num": "03",
+        "title": "System Administration & Cloud",
+        "description": "Administrasi Linux server, dasar arsitektur AWS, serta pengelolaan cPanel dan CMS.",
+        "tools": "Ubuntu · Debian · AWS dasar · cPanel / CMS"
+      },
+      {
+        "num": "04",
+        "title": "Administrasi IT & Data",
+        "description": "Otomasi RPA, Excel tingkat lanjut, macro VBA, SQL, dan Python dasar.",
+        "tools": "UiPath RPA · Excel VBA · SQL · Python"
+      }
+    ]
+  },
+  "experienceSection": {
+    "num": "03",
+    "kicker": "PENGALAMAN",
+    "heading": "Dipraktikkan, bukan hanya dipelajari.",
+    "support": "Dua tempat kerja yang membentuk cara saya menangani masalah teknis dan disiplin operasional.",
+    "items": [
+      {
+        "period": "2026 — SEKARANG",
+        "role": "Admin Operasional & Rekapitulasi Data",
+        "organization": "Gudang 99 Olshop · Tangerang",
+        "description": "Mengelola pendataan dan alur barang harian (inbound–outbound) hingga 500+ unit per hari dengan alat rekapitulasi digital. Menyusun laporan stock opname, verifikasi SKU, packing sesuai SOP, dan pengelolaan paket return.",
+        "tags": ["Rekap digital", "Stock opname", "Verifikasi SKU", "SOP packing"],
+        "metricValue": "500+",
+        "metricUnit": "unit per hari"
+      },
+      {
+        "period": "2019 — 2020",
+        "role": "Asisten IT Support & Pengelola Inventaris Lab",
+        "organization": "SMK Ma'arif 1 Metro · Lampung",
+        "description": "Merawat kelayakan 80+ unit komputer laboratorium IT, Perbankan, dan DKV. Troubleshooting hardware/software, instalasi LAN/UTP, konfigurasi MikroTik (bandwidth, IP, firewall), serta audit fisik dan pencatatan serial number aset.",
+        "tags": ["Hardware", "LAN / UTP", "MikroTik", "Audit aset"],
+        "metricValue": "80+",
+        "metricUnit": "unit PC terjaga"
+      }
+    ]
+  },
+  "certificationsSection": {
+    "num": "04",
+    "kicker": "SERTIFIKASI",
+    "heading": "Terverifikasi, bukan sekadar diklaim.",
+    "support": "Enam program pelatihan intensif dengan fokus yang bisa langsung dipakai di lapangan.",
+    "note": "Semua sertifikat tersedia sebagai lampiran dan siap ditunjukkan saat wawancara.",
+    "items": [
+      {
+        "num": "01",
+        "name": "AWS re/Start",
+        "issuer": "Orbit Future Academy & AWS",
+        "focus": "Cloud computing intensif, administrasi Linux, jaringan TCP/IP, keamanan cloud, dan dasar arsitektur AWS.",
+        "year": "2024 — 2026"
+      },
+      {
+        "num": "02",
+        "name": "Konfigurasi Jaringan & Fundamental MikroTik",
+        "issuer": "SMK Ma'arif 1 Metro",
+        "focus": "Subnetting IP, perancangan LAN, crimping UTP, serta manajemen bandwidth dan routing dasar MikroTik OS.",
+        "year": "2022"
+      },
+      {
+        "num": "03",
+        "name": "Automation Webinar: UiPath RPA",
+        "issuer": "Indosat Hutchison & UiPath",
+        "focus": "Penerapan Robotic Process Automation untuk efisiensi alur kerja operasional, klaim otomatis, dan logistik.",
+        "year": "2026"
+      },
+      {
+        "num": "04",
+        "name": "Ms. Excel & Word Macro Advanced",
+        "issuer": "UPT Komputer STMIK Dharma Wacana",
+        "focus": "Pengolahan data lanjut (XLOOKUP, VLOOKUP, Pivot Table) dan otomasi form administrasi dengan Macro VBA.",
+        "year": "2023"
+      },
+      {
+        "num": "05",
+        "name": "Pengenalan Basis Data & Fundamental SQL",
+        "issuer": "STMIK Dharma Wacana",
+        "focus": "Perancangan skema ERD, query SQL (SELECT, JOIN, WHERE), dan pembersihan basis data.",
+        "year": "2023"
+      },
+      {
+        "num": "06",
+        "name": "Pembuatan Website WordPress & Fullstack Dasar",
+        "issuer": "Dicoding & Codepolitan",
+        "focus": "Konfigurasi CMS WordPress (cPanel, hosting, maintenance) serta dasar JavaScript, HTML5, dan CSS.",
+        "year": "2024"
+      }
+    ]
+  },
+  "educationSection": {
+    "num": "05",
+    "kicker": "PENDIDIKAN & RISET",
+    "heading": "Dari SMK ke sarjana informatika.",
+    "support": "Enam tahun belajar komputer dan jaringan, ditutup riset machine learning berbasis web scraping.",
+    "items": [
+      {
+        "degree": "S1 TEKNIK INFORMATIKA",
+        "school": "Universitas Dharma Wacana",
+        "meta": "Lulus 2026 · IPK 3.45",
+        "description": "Fokus: infrastruktur IT, software engineering, dan basis data. Riset skripsi mengembangkan model machine learning berbasis web scraping dengan klasifikasi SVM, diuji dengan System Usability Scale."
+      },
+      {
+        "degree": "TEKNIK KOMPUTER & JARINGAN",
+        "school": "SMK Ma'arif 1 Metro",
+        "meta": "Lulus 2022",
+        "description": "Fokus: maintenance hardware komputer, setup LAN, setup jaringan lokal, dan setup server."
+      }
+    ],
+    "research": {
+      "tag": "RISET SKRIPSI",
+      "year": "2026",
+      "title": "Analisis sentimen ulasan aplikasi berbasis SVM.",
+      "description": "Mengumpulkan ulasan lewat web scraping, melatih model klasifikasi SVM, lalu mengaudit pengalaman pengguna dengan System Usability Scale.",
+      "stack": ["Python", "SVM", "Pandas", "Web Scraping", "SUS", "Scikit-learn"]
+    }
+  },
+  "contactSection": {
+    "heading": "Mari jaga sistemnya tetap jalan."
+  }
+}

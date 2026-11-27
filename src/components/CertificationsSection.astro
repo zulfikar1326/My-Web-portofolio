@@ -1,0 +1,97 @@
+---
+interface CertItem {
+  num: string;
+  name: string;
+  issuer: string;
+  focus: string;
+  year: string;
+}
+
+interface Props {
+  num: string;
+  kicker: string;
+  heading: string;
+  support: string;
+  note: string;
+  items: CertItem[];
+}
+
+const { num, kicker, heading, support, note, items } = Astro.props;
+---
+
+<section id="sertifikasi" class="dark-band bg-[#0E0F12] text-[#F4F4F2] scroll-mt-20">
+  <div class="max-w-[1440px] mx-auto px-5 md:px-10 xl:px-24 py-12 md:py-16 xl:py-[88px] flex flex-col gap-7 md:gap-9 xl:gap-10">
+    <!-- Section Head -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-12">
+      <div class="flex flex-col gap-2.5 flex-1">
+        <div class="flex items-center gap-2 font-mono text-[12px]">
+          <span class="text-[#EC5E38] tabular-nums">{num}</span>
+          <span class="text-[#A8AAB3] tracking-[1px]">{kicker}</span>
+        </div>
+        <h2 class="text-[28px] md:text-[34px] xl:text-[38px] leading-[1.15] font-semibold tracking-[-0.025em] text-[#F4F4F2]">
+          {heading}
+        </h2>
+      </div>
+      <p class="text-[14px] md:text-[15px] leading-[23px] text-[#A8AAB3] lg:w-[360px] shrink-0">
+        {support}
+      </p>
+    </div>
+
+    <!-- Desktop Table Header -->
+    <div class="flex flex-col">
+      <div class="hidden lg:grid grid-cols-[48px_340px_1fr_110px] xl:grid-cols-[48px_380px_1fr_110px] gap-8 pb-3.5 border-b border-[#2A2C32] font-mono text-[12px] tracking-[0.8px] text-[#A8AAB3]">
+        <div>NO</div>
+        <div>SERTIFIKAT &amp; PENYELENGGARA</div>
+        <div>FOKUS KOMPETENSI</div>
+        <div class="text-right">TAHUN</div>
+      </div>
+
+      <!-- Rows (Responsive stacked on mobile/tablet, 4-col editorial table on lg+) -->
+      {items.map((cert) => (
+        <article class="border-b border-[#2A2C32] py-4.5 md:py-5 lg:py-[22px] transition-colors hover:bg-[#14161B] lg:px-2 lg:-mx-2 rounded-[4px]">
+          <!-- Mobile/Tablet Layout -->
+          <div class="flex flex-col gap-1.5 lg:hidden">
+            <div class="flex items-center justify-between gap-4 font-mono">
+              <span class="text-[12px] text-[#EC5E38] tabular-nums">{cert.num}</span>
+              <span class="text-[11px] text-[#A8AAB3] tabular-nums">{cert.year}</span>
+            </div>
+            <h3 class="text-[16px] font-semibold text-[#F4F4F2]">
+              {cert.name}
+            </h3>
+            <div class="font-mono text-[11px] text-[#A8AAB3]">
+              {cert.issuer}
+            </div>
+            <p class="text-[14px] leading-[22px] text-[#A8AAB3] pt-0.5">
+              {cert.focus}
+            </p>
+          </div>
+
+          <!-- Desktop 4-Column Row -->
+          <div class="hidden lg:grid grid-cols-[48px_340px_1fr_110px] xl:grid-cols-[48px_380px_1fr_110px] gap-8 items-start">
+            <div class="font-mono text-[12px] text-[#EC5E38] tabular-nums pt-0.5">
+              {cert.num}
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="text-[16px] leading-[1.35] font-semibold text-[#F4F4F2]">
+                {cert.name}
+              </h3>
+              <div class="font-mono text-[12px] text-[#A8AAB3]">
+                {cert.issuer}
+              </div>
+            </div>
+            <p class="text-[14px] leading-[22px] text-[#A8AAB3]">
+              {cert.focus}
+            </p>
+            <div class="font-mono text-[12px] text-[#A8AAB3] text-right tabular-nums pt-0.5">
+              {cert.year}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="font-mono text-[12px] leading-[18px] text-[#A8AAB3]">
+      {note}
+    </p>
+  </div>
+</section>

@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import portfolio from '../data/portfolio.json';
+---
+
+<BaseLayout
+  title={`CV — ${portfolio.site.brandName}`}
+  description={`Curriculum Vitae ${portfolio.site.brandName} — IT Support & System Administrator`}
+>
+  <!-- Action Bar (hidden when printing) -->
+  <div class="no-print sticky top-0 z-40 bg-[#F5F5F2]/95 backdrop-blur-md border-b border-[#E3E3DD]">
+    <div class="max-w-[840px] mx-auto px-5 py-3 flex items-center justify-between gap-4">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-[14px] font-medium text-[#4E5159] hover:text-[#0E0F12] min-h-[44px]"
+      >
+        <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Kembali ke Portofolio</span>
+      </a>
+
+      <button
+        type="button"
+        id="print-cv-btn"
+        class="h-[42px] px-4 rounded-[6px] bg-[#0E0F12] text-[#F4F4F2] hover:bg-[#24262D] text-[14px] font-semibold inline-flex items-center gap-2 btn-press cursor-pointer"
+      >
+        <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect width="12" height="8" x="6" y="14" />
+        </svg>
+        <span>Cetak / Simpan PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Printable ATS-Clean CV Sheet -->
+  <main id="main-content" class="max-w-[840px] mx-auto my-6 md:my-10 bg-[#FFFFFF] border border-[#E3E3DD] print:border-none print:my-0 p-6 md:p-12 rounded-[8px] print:rounded-none">
+    <!-- Header -->
+    <header class="border-b-2 border-[#0E0F12] pb-5 mb-6">
+      <h1 class="text-[28px] md:text-[32px] font-bold tracking-[-0.02em] text-[#0E0F12]">
+        {portfolio.site.brandName.toUpperCase()}
+      </h1>
+      <p class="text-[15px] font-medium text-[#4E5159] mt-1">
+        Fresh Graduate IT Support &amp; System Administrator
+      </p>
+      <p class="font-mono text-[12px] text-[#555860] mt-2">
+        {portfolio.site.locationFull} · {portfolio.contact.phone} · {portfolio.contact.email}
+      </p>
+    </header>
+
+    <!-- Summary -->
+    <section class="mb-6">
+      <h2 class="font-mono text-[12px] font-semibold tracking-[1px] text-[#C8380F] uppercase mb-2">
+        Profil Singkat
+      </h2>
+      <p class="text-[14px] leading-[1.65] text-[#0E0F12]">
+        {portfolio.hero.lead}
+      </p>
+    </section>
+
+    <!-- Skills -->
+    <section class="mb-6">
+      <h2 class="font-mono text-[12px] font-semibold tracking-[1px] text-[#C8380F] uppercase mb-3">
+        Kompetensi &amp; Keahlian IT
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {portfolio.skillsSection.items.map((skill) => (
+          <div class="border-t border-[#E3E3DD] pt-2.5">
+            <h3 class="text-[14px] font-semibold text-[#0E0F12]">{skill.title}</h3>
+            <p class="text-[13px] text-[#4E5159] mt-1">{skill.description}</p>
+            <p class="font-mono text-[11px] text-[#555860] mt-1">{skill.tools}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="mb-6">
+      <h2 class="font-mono text-[12px] font-semibold tracking-[1px] text-[#C8380F] uppercase mb-3">
+        Pengalaman Kerja
+      </h2>
+      <div class="flex flex-col gap-4">
+        {portfolio.experienceSection.items.map((exp) => (
+          <div class="border-t border-[#E3E3DD] pt-3">
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+              <h3 class="text-[15px] font-semibold text-[#0E0F12]">{exp.role}</h3>
+              <span class="font-mono text-[12px] text-[#555860]">{exp.period}</span>
+            </div>
+            <div class="font-mono text-[12px] text-[#C8380F] mt-0.5">{exp.organization}</div>
+            <p class="text-[13px] leading-[1.6] text-[#4E5159] mt-1.5">{exp.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Education & Research -->
+    <section class="mb-6">
+      <h2 class="font-mono text-[12px] font-semibold tracking-[1px] text-[#C8380F] uppercase mb-3">
+        Pendidikan Formal &amp; Riset
+      </h2>
+      <div class="flex flex-col gap-3">
+        {portfolio.educationSection.items.map((edu) => (
+          <div class="border-t border-[#E3E3DD] pt-2.5">
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+              <h3 class="text-[14px] font-semibold text-[#0E0F12]">{edu.degree} — {edu.school}</h3>
+              <span class="font-mono text-[12px] text-[#555860]">{edu.meta}</span>
+            </div>
+            <p class="text-[13px] text-[#4E5159] mt-1">{edu.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section>
+      <h2 class="font-mono text-[12px] font-semibold tracking-[1px] text-[#C8380F] uppercase mb-3">
+        Sertifikasi &amp; Pelatihan
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {portfolio.certificationsSection.items.map((cert) => (
+          <div class="border-t border-[#E3E3DD] pt-2">
+            <div class="flex justify-between gap-2">
+              <span class="text-[13px] font-semibold text-[#0E0F12]">{cert.name}</span>
+              <span class="font-mono text-[11px] text-[#555860] shrink-0">{cert.year}</span>
+            </div>
+            <div class="font-mono text-[11px] text-[#555860]">{cert.issuer}</div>
+            <p class="text-[12px] text-[#4E5159] mt-0.5">{cert.focus}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('print-cv-btn')?.addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</BaseLayout>
